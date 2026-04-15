@@ -1,0 +1,23 @@
+name = "poc-status-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "CHECK_COORDINATOR"
+class_name = "CheckCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CheckCoordinator"]
+
+# Secrets (set via `wrangler secret put`):
+#   GITHUB_APP_ID
+#   GITHUB_APP_PRIVATE_KEY   (base64-encoded PEM)
+#   GITHUB_WEBHOOK_SECRET
+#   GITHUB_INSTALLATION_ID
+#   ALLOWED_REPO_OWNER   (e.g. yajith)
+#   ALLOWED_REPO_NAME    (e.g. poc-monorepo)
+
+[vars]
+ENVIRONMENT = "development"
